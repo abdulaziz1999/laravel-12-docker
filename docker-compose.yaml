@@ -1,0 +1,23 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options: 
+    max-size: "300m"
+    max-file: "10"
+
+services:
+  proxy:
+    image: stackbuilder/php-nginx:8.3
+    logging: *default-logging
+    environment:
+      - TZ=Asia/Jakarta
+      - CONTAINER_UID=www-data
+    volumes:
+      - ./nginx/nginx.conf/:/etc/nginx/nginx.conf
+      - ./nginx/conf.d/:/etc/nginx/conf.d/
+      - ./php/php.ini:/opt/docker/etc/php/php.ini
+      - ./php/www.conf:/opt/docker/etc/php/fpm/pool.d/www.conf
+      - ./src:/var/www/src
+    command: >
+      sh -c "chown -R www-data:www-data /var/www/src/storage /var/www/src/bootstrap/cache &&
+             chmod -R 775 /var/www/src/storage /var/www/src/bootstrap/cache &&
+             supervisord"

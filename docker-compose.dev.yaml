@@ -1,0 +1,10 @@
+services:
+  proxy:
+    environment:
+      - VIRTUAL_HOST=api-dev.id
+    restart: always
+
+networks:
+  default:
+    external: true
+    name: proxy
